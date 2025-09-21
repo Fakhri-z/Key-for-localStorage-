@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jam Digital Sederhana</title>
+    <style>
+        body {
+            background-color: #333;
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #kotakUtama {
+            background-color: #1e1e1e;
+            padding: 25px 40px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #555;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        h1 {
+            margin-top: 0;
+            color: #00ff7f; /* SpringGreen */
+        }
+        #displayJam {
+            font-size: 2.5em;
+            background-color: black;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+            letter-spacing: 2px;
+        }
+        .tombol-aksi {
+            background-color: #00ff7f;
+            color: black;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+        .tombol-aksi:hover {
+            background-color: #00cc66;
+        }
+    </style>
+</head>
+<body>
+    <div id="kotakUtama">
+        <h1>Waktu Lokal</h1>
+        <p id="displayJam">--- Jam akan muncul di sini ---</p>
+        <button class="tombol-aksi" onclick="tampilkanJam()">Lihat Jam Berapa Sekarang!</button>
+    </div>
+
+    <script>
+        const namaHari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+        const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+        function tampilkanJam() {
+            const tglHariIni = new Date();
+            
+            let jam = tglHariIni.getHours();
+            let menit = tglHariIni.getMinutes();
+            let detik = tglHariIni.getSeconds();
+            
+            // Biar angkanya jadi 2 digit (09, bukan 9)
+            if (jam < 10) { jam = "0" + jam; }
+            if (menit < 10) { menit = "0" + menit; }
+            if (detik < 10) { detik = "0" + detik; }
+
+            const tanggal = tglHariIni.getDate();
+            const hari = namaHari[tglHariIni.getDay()];
+            const bulan = namaBulan[tglHariIni.getMonth()];
+            const tahun = tglHariIni.getFullYear();
+
+            // Gabungin semua jadi satu string
+            let stringWaktuLengkap = hari + ", " + tanggal + " " + bulan + " " + tahun;
+            let stringJam = jam + ":" + menit + ":" + detik;
+
+            // lempar ke HTML
+            // jangan pake alert lagi, norak.
+            document.getElementById('displayJam').innerHTML = stringJam;
+            
+            // TODO: Nanti dibikin auto-update tiap detik pake setInterval, biar keren.
+        }
+    </script>
+</body>
+</html>
